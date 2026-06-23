@@ -1,0 +1,22 @@
+# Render Blueprint — drop this on Render, it will create the service.
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: grabber-backend
+    runtime: docker
+    plan: starter          # ~$7/mo, 512 MB RAM. Plenty for yt-dlp.
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: GRABBER_API_KEY
+        generateValue: true    # Render will create a random secret automatically
+      - key: ALLOW_NO_AUTH
+        value: "0"
+      - key: MAX_DURATION_SEC
+        value: "1800"
+      - key: PORT
+        value: "8080"

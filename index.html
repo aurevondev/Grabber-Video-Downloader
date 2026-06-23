@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f0f12" />
+  <title>Grabber — Video Downloader</title>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="logo">
+        <span class="logo-icon">⬇️</span>
+        <div>
+          <h1>Grabber</h1>
+          <p>Video indirici</p>
+        </div>
+      </div>
+      <div class="platforms">
+        <span class="chip yt">▶ YouTube</span>
+        <span class="chip ig">📷 Instagram</span>
+        <span class="chip tt">🎵 TikTok</span>
+        <span class="chip pin">📌 Pinterest</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="paste-card">
+        <label for="urlInput" class="lbl">Video linki yapıştır</label>
+        <div class="input-row">
+          <input id="urlInput" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+            placeholder="https://..." />
+          <button id="pasteBtn" class="icon-btn" title="Yapıştır">📋</button>
+          <button id="clearBtn" class="icon-btn" title="Temizle">✕</button>
+        </div>
+        <div id="detectedPlatform" class="detected"></div>
+      </section>
+
+      <section id="fetchCard" class="fetch-card hidden">
+        <div class="thumb-wrap">
+          <img id="thumb" alt="thumbnail" />
+          <div class="platform-badge" id="badge">YT</div>
+        </div>
+        <div class="meta">
+          <h2 id="videoTitle">—</h2>
+          <p id="videoAuthor">—</p>
+          <p id="videoDuration" class="muted">—</p>
+        </div>
+
+        <div class="quality-list" id="qualityList"></div>
+
+        <div class="action-row">
+          <button id="downloadBtn" class="primary">⬇ İndir</button>
+          <button id="shareBtn" class="ghost">↗ Paylaş</button>
+        </div>
+
+        <div id="progressWrap" class="progress-wrap hidden">
+          <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+          <div class="progress-meta">
+            <span id="progressText">İndiriliyor…</span>
+            <span id="progressPercent">0%</span>
+          </div>
+        </div>
+
+        <div id="result" class="result hidden"></div>
+      </section>
+
+      <section class="history">
+        <div class="section-head">
+          <h3>Geçmiş</h3>
+          <button id="clearHistory" class="link-btn">Temizle</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+
+      <footer class="legal">
+        <p>⚠️ Yalnızca özgürce paylaşılan veya telif hakkı sana ait içerikleri indir. Uygulama, indirilen içerikten doğan sorumluluk kabul etmez.</p>
+      </footer>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tab active" data-tab="home">🏠<span>Ana</span></button>
+      <button class="tab" data-tab="files">📁<span>Dosyalar</span></button>
+      <button class="tab" data-tab="about">ℹ️<span>Hakkında</span></button>
+    </nav>
+
+    <!-- Pages -->
+    <section class="page page-files hidden" id="pageFiles">
+      <h2>İndirilenler</h2>
+      <div id="filesList" class="files-list"></div>
+    </section>
+    <section class="page page-about hidden" id="pageAbout">
+      <h2>Hakkında</h2>
+      <p><b>Grabber</b> · v1.0</p>
+      <p>YouTube, Instagram, TikTok ve Pinterest'ten video indirir.</p>
+      <p class="muted">Geliştirici: Mavis</p>
+      <p class="muted">Android: Capacitor tabanlı native paket</p>
+
+      <h3 style="margin-top:24px">Backend</h3>
+      <p class="muted" style="font-size:13px;margin-bottom:10px">
+        YouTube indirmeleri için kendi yt-dlp backend'ini kullanabilirsin.
+        Boş bırakırsan sadece yerleşik scraping kullanılır (TikTok/IG/Pinterest iyi çalışır).
+      </p>
+      <div class="input-row" style="margin-bottom:10px">
+        <input id="backendUrl" type="url" placeholder="https://grabber-backend.up.railway.app" />
+      </div>
+      <div class="input-row" style="margin-bottom:10px">
+        <input id="backendKey" type="password" placeholder="API anahtarı (opsiyonel)" />
+      </div>
+      <button id="saveBackend" class="primary" style="width:100%">💾 Kaydet &amp; Test Et</button>
+      <div id="backendStatus" style="margin-top:10px;font-size:13px"></div>
+    </section>
+  </div>
+
+  <script src="js/native-shim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
